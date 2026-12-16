@@ -1,0 +1,15 @@
+# TestPilot delivery
+
+Each row maps to a local commit. Run `git log --reverse --oneline` for the history.
+
+| Phase | Outcome | Status |
+|---|---|---|
+| 1 | Architecture and requirements | Complete |
+| 2 | Workspace initialization | Pending |
+| 3 | Knowledge and documentation | Pending |
+| 4 | Postman synchronization | Pending |
+| 5 | Developer exchange | Pending |
+| 6 | Git collaboration | Pending |
+| 7 | Testing and review skills | Pending |
+| 8 | Installation and release | Pending |
+| Audit | Independent trial | Pending |
