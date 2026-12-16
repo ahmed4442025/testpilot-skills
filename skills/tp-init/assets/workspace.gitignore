@@ -1,0 +1,9 @@
+/source/
+/.testpilot/local/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.postman_environment.json
+*.postman_collection.json

@@ -1,0 +1,22 @@
+{
+  "testpilot": {
+    "workspace_version": "1.0.0",
+    "instructions_version": "1.0.0"
+  },
+  "project": {},
+  "applications": [],
+  "backend": {},
+  "preferences": {
+    "automatic_documentation": true,
+    "automatic_knowledge_updates": true,
+    "show_change_summary": true,
+    "preserve_missing_endpoints": true,
+    "documentation_language": "English"
+  },
+  "git": {
+    "enabled": true,
+    "auto_fetch": true,
+    "auto_pull_when_safe": true,
+    "auto_push": false
+  }
+}
