@@ -10,6 +10,6 @@ Each row maps to a local commit. Run `git log --reverse --oneline` for the histo
 | 4 | Postman synchronization | Complete |
 | 5 | Developer exchange | Complete |
 | 6 | Git collaboration | Complete |
-| 7 | Testing and review skills | Pending |
+| 7 | Testing and review skills | Complete |
 | 8 | Installation and release | Pending |
 | Audit | Independent trial | Pending |
