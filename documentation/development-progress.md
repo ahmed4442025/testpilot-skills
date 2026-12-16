@@ -9,7 +9,7 @@ Each row maps to a local commit. Run `git log --reverse --oneline` for the histo
 | 3 | Knowledge and documentation | Complete |
 | 4 | Postman synchronization | Complete |
 | 5 | Developer exchange | Complete |
-| 6 | Git collaboration | Pending |
+| 6 | Git collaboration | Complete |
 | 7 | Testing and review skills | Pending |
 | 8 | Installation and release | Pending |
 | Audit | Independent trial | Pending |
