@@ -7,7 +7,6 @@ import re
 import sys
 import tempfile
 from datetime import datetime, timezone
-from http import HTTPStatus
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
@@ -41,7 +40,13 @@ def route_label(segment, previous):
     return label(segment)
 
 
+UNRESOLVED = object()
+JSON_TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|\{\{[^{}\r\n]+\}\}')
+
+
 def shape(value):
+    if value is UNRESOLVED:
+        return "<unresolved-variable>"
     if isinstance(value, dict):
         return {label(k): shape(v) for k, v in value.items()}
     if isinstance(value, list):
@@ -64,7 +69,12 @@ def raw_shape(raw):
         try:
             raw = json.loads(raw)
         except ValueError:
-            return "<non-json>" if raw else "<empty>"
+            # Replace only bare Postman variables. Their runtime type is unknown.
+            template = JSON_TOKEN.sub(lambda m: "NaN" if m[0].startswith("{{") else m[0], raw)
+            try:
+                raw = json.loads(template, parse_constant=lambda _: UNRESOLVED)
+            except ValueError:
+                return "<non-json>" if raw else "<empty>"
     return shape(raw)
 
 
@@ -147,12 +157,8 @@ def request_id(sample):
 
 
 def response_id(code, response):
-    try:
-        phrase = HTTPStatus(int(code)).phrase
-    except ValueError:
-        phrase = "response"
-    description = re.sub("[^a-z0-9]+", "-", phrase.lower()).strip("-")
-    return f"{code}-{description}-{digest(response)[:16]}"
+    # HTTP reason phrases vary by Python version. Use stable labels across testers.
+    return f"{code}-response-example-{digest(response)[:16]}"
 
 
 def collect(node, records, auth="unknown", scripts=()):
@@ -197,7 +203,9 @@ def collect(node, records, auth="unknown", scripts=()):
 
 
 def fields(obj, prefix):
-    if isinstance(obj, dict):
+    if obj in ("<unresolved-variable>", "<non-json>", "<empty>", "<omitted>"):
+        yield prefix, obj[1:-1]
+    elif isinstance(obj, dict):
         yield prefix, "object"
         for key, value in obj.items():
             yield from fields(value, prefix + "." + key.replace(".", r"\."))

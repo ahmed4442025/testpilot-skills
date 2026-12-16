@@ -123,6 +123,7 @@ class PostmanSynchronization(unittest.TestCase):
         self.assertIn("request.body.urlencoded.name", record["facts"])
         self.assertNotIn("request.body.formdata.disabled", record["facts"])
         self.assertIn("response.422.body", record["facts"])
+        self.assertTrue(next(iter(record["responses"])).startswith("422-response-example-"))
         for content in self.snapshot().values():
             self.assertNotIn(b"private", content)
 
@@ -135,6 +136,16 @@ class PostmanSynchronization(unittest.TestCase):
         self.assertEqual(len(list(self.api.rglob("endpoint.md"))), 2)
         self.assertTrue(index.read_text(encoding="utf-8").startswith("# Tester reference"))
         self.assertTrue(all(path.is_relative_to(self.api) for path in self.snapshot()))
+
+    def test_bare_postman_variables_preserve_neighboring_fields(self):
+        sample = item()
+        sample["request"]["body"]["raw"] = '{"id": {{secretId}}, "name":"{{localName}}", "ok":true}'
+        self.run_import([sample])
+        facts = next(iter(self.state().values()))["facts"]
+        self.assertEqual(facts["request.body.raw.id"], ["unresolved-variable"])
+        self.assertEqual(facts["request.body.raw.name"], ["string"])
+        self.assertEqual(facts["request.body.raw.ok"], ["boolean"])
+        self.assertFalse(any(b"secretId" in data for data in self.snapshot().values()))
 
     def test_dry_run_and_validation(self):
         result = self.run_import([item()], "--dry-run")

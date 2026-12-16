@@ -7,7 +7,9 @@ File `applications/customer/orders/order-details-screen.md`
 ```md
 # Order details
 
-SCR-ORD-003 · Customer · Android build 112 · Arabic
+### SCR-ORD-003
+
+Customer · Android build 112 · Arabic
 
 ## Pending order
 
